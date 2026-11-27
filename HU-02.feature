@@ -17,4 +17,14 @@ Feature: HU-02 · Medir variables del volante
     And la disminución se mantiene durante 10 segundos
     Then el sistema genera un indicador de posible fatiga del canal del volante
     And el sistema envía el indicador al módulo de fusión
-
+    
+  @AT-02-3
+  Scenario: AT-02-3 Esc. 3 (EX)
+    Given DDR está activo
+    When uno de los sensores del volante deja de entregar datos durante más de 5 segundos
+      | sensor | tiempo_sin_lectura |
+      | ángulo de giro | 6 s |
+      | fuerza de agarre | 8 s |
+    Then el sistema registra la falla del sensor
+    And el sistema notifica la falla al técnico de mantenimiento IoT
+    And el sistema continúa el monitoreo con el canal visual
